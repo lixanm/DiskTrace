@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="DiskTrace.Tests" />
+    <InternalsVisibleTo Include="DiskTrace.UiTests" />
+    <EmbeddedResource Include="../../examples/cases.json" LogicalName="cases.json" />
+  </ItemGroup>
+</Project>

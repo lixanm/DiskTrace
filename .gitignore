@@ -1,0 +1,42 @@
+# Build outputs, isolated scans, local reports and distribution packages
+bin/
+obj/
+/work/
+/artifacts/
+/release/
+TestResults/
+*.msi
+*.wixpdb
+*.exe
+*.pdb
+*.zip
+*.log
+
+# Private scan history, preferences and machine-specific files
+*.dtr
+*.stage
+*.known
+preferences.json
+.env
+.env.*
+*.pfx
+*.snk
+*.key
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.userosscache
+__pycache__/
+*.pyc
+Thumbs.db
+.DS_Store
+
+# Keep original handoffs, prototype and machine-specific QA evidence local.
+/DiskTrace-工程师交接说明.md
+/prototype/
+/docs/0[1-9]-*.md
+/docs/验收证据/
+/docs/历史交接/
+/artwork/README.md

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>DiskTrace.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="DiskTrace.ico" />
+    <ProjectReference Include="../DiskTrace.Core/DiskTrace.Core.csproj" />
+    <InternalsVisibleTo Include="DiskTrace.UiTests" />
+  </ItemGroup>
+</Project>

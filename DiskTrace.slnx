@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DiskTrace.Core/DiskTrace.Core.csproj" />
+    <Project Path="src/DiskTrace/DiskTrace.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DiskTrace.Tests/DiskTrace.Tests.csproj" />
+    <Project Path="tests/DiskTrace.UiTests/DiskTrace.UiTests.csproj" />
+  </Folder>
+</Solution>

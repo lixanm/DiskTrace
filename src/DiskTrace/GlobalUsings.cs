@@ -1,0 +1,10 @@
+global using DiskTrace.Core;
+global using System.Windows;
+global using System.Windows.Controls;
+global using System.Windows.Media;
+global using System.Windows.Input;
+global using System.Windows.Threading;
+global using System.IO;
+global using static DiskTrace.Ui;
+global using static DiskTrace.Core.Format;
+global using Brush = System.Windows.Media.Brush;

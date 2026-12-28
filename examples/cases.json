@@ -1,0 +1,239 @@
+{
+  "unit": "byte",
+  "fileColumns": ["id","relativePath","allocated","creationToken","lastWriteOptional"],
+  "defaults": {"volume":"v1","capacity":500000000000,"metric":"alloc-v1","state":"ready","gaps":[]},
+  "scans": {
+    "jun11": {
+      "end": "2026-06-11T09:00:00+08:00",
+      "free": 76000000000,
+      "files": [
+        [
+          "proxy",
+          "Users\\林舟\\AppData\\Local\\光影剪辑\\Cache\\镜头01.proxy",
+          1000000000,
+          1,
+          "2026-06-10T08:10:00+08:00"
+        ],
+        [
+          "log",
+          "Apps\\星图\\Logs\\run.log",
+          1000000000,
+          1,
+          "2026-06-09T08:10:00+08:00"
+        ],
+        [
+          "game",
+          "Games\\世界地图.pak",
+          128000000000,
+          1,
+          "2026-05-11T08:10:00+08:00"
+        ],
+        [
+          "project",
+          "Projects\\素材归档.zip",
+          96000000000,
+          1,
+          "2026-05-17T08:10:00+08:00"
+        ],
+        [
+          "win",
+          "Windows\\系统示例.dat",
+          72000000000,
+          1,
+          "2026-05-02T08:10:00+08:00"
+        ],
+        [
+          "app",
+          "Program Files\\应用示例.dat",
+          55000000000,
+          1,
+          "2026-05-05T08:10:00+08:00"
+        ],
+        [
+          "photo",
+          "Users\\林舟\\Pictures\\旅行相册.zip",
+          31000000000,
+          1,
+          "2026-06-07T08:10:00+08:00"
+        ],
+        [
+          "iso",
+          "Temp\\安装镜像.iso",
+          7000000000,
+          1,
+          "2026-06-08T08:10:00+08:00"
+        ],
+        [
+          "old",
+          "Temp\\旧安装包.tmp",
+          3000000000,
+          1,
+          "2026-05-21T08:10:00+08:00"
+        ]
+      ],
+      "gaps": [
+        "System Volume Information"
+      ]
+    },
+    "jun17": {
+      "end": "2026-06-17T09:00:00+08:00",
+      "free": 82000000000,
+      "files": [
+        [
+          "proxy",
+          "Users\\林舟\\AppData\\Local\\光影剪辑\\Cache\\镜头01.proxy",
+          2000000000,
+          1,
+          "2026-06-16T08:10:00+08:00"
+        ],
+        [
+          "log",
+          "Apps\\星图\\Logs\\run.log",
+          1000000000,
+          1,
+          "2026-06-09T08:10:00+08:00"
+        ],
+        [
+          "game",
+          "Games\\世界地图.pak",
+          128000000000,
+          1,
+          "2026-05-11T08:10:00+08:00"
+        ],
+        [
+          "project",
+          "Projects\\素材归档.zip",
+          96000000000,
+          1,
+          "2026-05-17T08:10:00+08:00"
+        ],
+        [
+          "win",
+          "Windows\\系统示例.dat",
+          72000000000,
+          1,
+          "2026-05-02T08:10:00+08:00"
+        ],
+        [
+          "app",
+          "Program Files\\应用示例.dat",
+          55000000000,
+          1,
+          "2026-05-05T08:10:00+08:00"
+        ],
+        [
+          "photo",
+          "Users\\林舟\\Pictures\\旅行相册.zip",
+          31000000000,
+          1,
+          "2026-06-07T08:10:00+08:00"
+        ],
+        [
+          "old",
+          "Temp\\旧安装包.tmp",
+          3000000000,
+          1,
+          "2026-05-21T08:10:00+08:00"
+        ]
+      ],
+      "gaps": [
+        "System Volume Information"
+      ]
+    },
+    "jun18": {
+      "end": "2026-06-18T09:00:00+08:00",
+      "free": 62000000000,
+      "files": [
+        [
+          "proxy",
+          "Users\\林舟\\AppData\\Local\\光影剪辑\\Cache\\镜头01.proxy",
+          10000000000,
+          1,
+          "2026-06-18T08:10:00+08:00"
+        ],
+        [
+          "log",
+          "Apps\\星图\\Logs\\run.log",
+          4000000000,
+          1,
+          "2026-06-18T08:10:00+08:00"
+        ],
+        [
+          "game",
+          "Games\\世界地图.pak",
+          128000000000,
+          1,
+          "2026-05-11T08:10:00+08:00"
+        ],
+        [
+          "project",
+          "Projects\\素材归档.zip",
+          96000000000,
+          1,
+          "2026-05-17T08:10:00+08:00"
+        ],
+        [
+          "win",
+          "Windows\\系统示例.dat",
+          72000000000,
+          1,
+          "2026-05-02T08:10:00+08:00"
+        ],
+        [
+          "app",
+          "Program Files\\应用示例.dat",
+          55000000000,
+          1,
+          "2026-05-05T08:10:00+08:00"
+        ],
+        [
+          "photo",
+          "Users\\林舟\\Pictures\\旅行相册.zip",
+          31000000000,
+          1,
+          "2026-06-07T08:10:00+08:00"
+        ],
+        [
+          "preview",
+          "Users\\林舟\\AppData\\Local\\光影剪辑\\Cache\\预览02.tmp",
+          4000000000,
+          1,
+          "2026-06-18T08:10:00+08:00"
+        ],
+        [
+          "zip",
+          "Users\\林舟\\Downloads\\素材包.zip",
+          6000000000,
+          1,
+          "2026-06-17T08:10:00+08:00"
+        ]
+      ],
+      "gaps": [
+        "System Volume Information"
+      ]
+    }
+  },
+  "cases": [
+    {"id":"C01","name":"少了 20 GB","a":"jun17","b":"jun18","expected":{"status":"ok","D":20000000000,"G":21000000000,"L":3000000000,"N":18000000000,"U":2000000000,"events":{"proxy":"grow","preview":"appear","zip":"appear","log":"grow","old":"disappear"}}},
+    {"id":"C02","name":"只释放 6 GB","a":"jun11","b":"jun17","expected":{"status":"ok","D":-6000000000,"G":1000000000,"L":7000000000,"N":-6000000000,"U":0,"events":{"proxy":"grow","iso":"disappear"}}},
+    {"id":"C03","name":"一周对比","a":"jun11","b":"jun18","expected":{"status":"ok","D":14000000000,"G":22000000000,"L":10000000000,"N":12000000000,"U":2000000000,"events":{"proxy":"grow","preview":"appear","zip":"appear","log":"grow","old":"disappear","iso":"disappear"}}},
+    {"id":"C04","name":"同卷改名","a":{"free":8192,"files":[["x","A\\one",4096,1]]},"b":{"free":8192,"files":[["x","B\\two",4096,1]]},"expected":{"status":"ok","D":0,"G":0,"L":0,"N":0,"U":0,"events":{"x":"move"}}},
+    {"id":"C05","name":"移动并增长","a":{"free":8192,"files":[["x","A\\one",4096,1]]},"b":{"free":4096,"files":[["x","B\\two",8192,1]]},"expected":{"status":"ok","D":4096,"G":4096,"L":0,"N":4096,"U":0,"events":{"x":"move+grow"}}},
+    {"id":"C06","name":"硬链接增加","a":{"free":8192,"files":[["x","A\\one",4096,1]]},"b":{"free":8192,"files":[["x","A\\one",4096,1],["x","B\\alias",4096,1]]},"expected":{"status":"ok","D":0,"G":0,"L":0,"N":0,"U":0,"events":{"x":"links"}}},
+    {"id":"C07","name":"两个路径一起增长","a":{"free":8192,"files":[["x","A\\one",4096,1],["x","B\\alias",4096,1]]},"b":{"free":4096,"files":[["x","A\\one",8192,1],["x","B\\alias",8192,1]]},"expected":{"status":"ok","D":4096,"G":4096,"L":0,"N":4096,"U":0,"events":{"x":"grow"}}},
+    {"id":"C08","name":"A 失权但 AA 可读","a":{"free":8192,"files":[["x","A\\one",4096,1],["y","AA\\file",4096,1]]},"b":{"free":4096,"files":[["y","AA\\file",8192,1]],"gaps":["A"]},"expected":{"status":"ok","D":4096,"G":4096,"L":0,"N":4096,"U":0,"events":{"x":"unknown","y":"grow"}}},
+    {"id":"C09","name":"负差额","a":{"free":8192,"files":[["x","A\\one",4096,1]]},"b":{"free":8192,"files":[["x","A\\one",8192,1]]},"expected":{"status":"ok","D":0,"G":4096,"L":0,"N":4096,"U":-4096,"events":{"x":"grow"}}},
+    {"id":"C10","name":"目录内增减抵消","a":{"free":8192,"files":[["x","A\\one",4096,1],["y","A\\two",8192,1]]},"b":{"free":8192,"files":[["x","A\\one",8192,1],["y","A\\two",4096,1]]},"expected":{"status":"ok","D":0,"G":4096,"L":4096,"N":0,"U":0,"events":{"x":"grow","y":"shrink"}}},
+    {"id":"C11","name":"卷扩容","a":{"free":8192,"files":[["x","A\\one",4096,1]]},"b":{"free":16384,"files":[["x","A\\one",8192,1]],"capacity":600000000000},"expected":{"status":"filesOnly","D":null,"G":4096,"L":0,"N":4096,"U":null,"events":{"x":"grow"}}},
+    {"id":"C12","name":"路径复用而对象不同","a":{"free":8192,"files":[["x","A\\one",4096,1]]},"b":{"free":4096,"files":[["z","A\\one",8192,1]]},"expected":{"status":"ok","D":4096,"G":8192,"L":4096,"N":4096,"U":0,"events":{"x":"disappear","z":"appear"}}},
+    {"id":"C13","name":"盘符相同但卷不同","a":{"free":8192,"files":[["x","A\\one",4096,1]]},"b":{"free":8192,"files":[["x","A\\one",4096,1]],"volume":"v2"},"expected":{"status":"blocked","D":null,"G":null,"L":null,"N":null,"U":null,"events":{}}},
+    {"id":"C14","name":"取消的记录","a":{"free":8192,"files":[["x","A\\one",4096,1]]},"b":{"free":8192,"files":[],"state":"canceled"},"expected":{"status":"blocked","D":null,"G":null,"L":null,"N":null,"U":null,"events":{}}},
+    {"id":"C15","name":"标识相同但创建时间冲突","a":{"free":8192,"files":[["x","A\\one",4096,1]]},"b":{"free":4096,"files":[["x","A\\one",8192,2]]},"expected":{"status":"noComparable","D":4096,"G":null,"L":null,"N":null,"U":null,"events":{"x":"unknown"}}},
+    {"id":"C16","name":"不能用逻辑长度填补缺值","a":{"free":8192,"files":[["x","A\\one",4096,1]]},"b":{"free":4096,"files":[["x","A\\one",null,1]]},"expected":{"status":"noComparable","D":4096,"G":null,"L":null,"N":null,"U":null,"events":{"x":"unknown"}}},
+    {"id":"C17","name":"缺少卷空闲量","a":{"free":8192,"files":[["x","A\\one",4096,1]]},"b":{"free":null,"files":[["x","A\\one",0,1]]},"expected":{"status":"filesOnly","D":null,"G":0,"L":4096,"N":-4096,"U":null,"events":{"x":"shrink"}}},
+    {"id":"C18","name":"统计规则变化","a":{"free":8192,"files":[["x","A\\one",4096,1]]},"b":{"free":8192,"files":[["x","A\\one",4096,1]],"metric":"alloc-v2"},"expected":{"status":"blocked","D":null,"G":null,"L":null,"N":null,"U":null,"events":{}}},
+    {"id":"C19","name":"访问权限恢复","a":{"free":8192,"files":[["y","B\\other",4096,1]],"gaps":["A"]},"b":{"free":8192,"files":[["x","A\\one",4096,1],["y","B\\other",4096,1]]},"expected":{"status":"ok","D":0,"G":0,"L":0,"N":0,"U":0,"events":{"x":"unknown"}}},
+    {"id":"C20","name":"无文件变化但卷空闲减少","a":{"free":8192,"files":[["x","A\\one",4096,1]]},"b":{"free":4096,"files":[["x","A\\one",4096,1]]},"expected":{"status":"ok","D":4096,"G":0,"L":0,"N":0,"U":4096,"events":{}}},
+    {"id":"C21","name":"出现空文件","a":{"free":8192,"files":[["x","A\\one",4096,1]]},"b":{"free":8192,"files":[["x","A\\one",4096,1],["e","C\\empty",0,1]]},"expected":{"status":"ok","D":0,"G":0,"L":0,"N":0,"U":0,"events":{"e":"appear"}}}
+  ]
+}
