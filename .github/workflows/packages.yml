@@ -1,0 +1,77 @@
+name: Publish DiskTrace to GitHub Packages
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - Directory.Build.props
+      - packaging/DiskTrace.nuspec
+      - packaging/Pack.ps1
+      - .github/workflows/packages.yml
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: disktrace-packages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: >-
+      github.repository == 'lixanm/DiskTrace' && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, '[publish] '))
+    runs-on: windows-2025
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+      - name: Check inputs, build and test
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $ignored = git ls-files -ci --exclude-standard
+          if ($LASTEXITCODE -ne 0 -or $ignored) { throw "Unexpected tracked files: $ignored" }
+          python .\examples\check_cases.py
+          if ($LASTEXITCODE -ne 0) { throw 'Fixture checks failed.' }
+          .\build.ps1
+      - name: Verify Windows packages and pack NuGet
+        run: |
+          .\packaging\Verify.ps1
+          .\packaging\Pack.ps1
+      - name: Publish and verify the registered version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $version = ([xml](Get-Content Directory.Build.props -Raw)).Project.PropertyGroup.Version
+          $file = "release/DiskTrace.$version.nupkg"
+          $source = 'https://nuget.pkg.github.com/lixanm/index.json'
+          dotnet nuget push $file --source $source --api-key $env:GH_TOKEN
+          if ($LASTEXITCODE -ne 0) { throw 'NuGet push failed.' }
+
+          $url = 'https://api.github.com/users/lixanm/packages/nuget/DiskTrace'
+          $headers = @{ Authorization = "Bearer $env:GH_TOKEN" }
+          for ($attempt = 1; $attempt -le 12; $attempt++) {
+            try {
+              $package = Invoke-RestMethod -Headers $headers -Uri $url
+              $versions = Invoke-RestMethod -Headers $headers -Uri "$url/versions"
+              $entry = $versions | Where-Object name -eq $version | Select-Object -First 1
+              if ($entry -and $package.repository.full_name -eq $env:GITHUB_REPOSITORY) {
+                Write-Host "Published $($package.name) $version ($($package.visibility)) for $($package.repository.full_name)"
+                Write-Host $package.html_url
+                Write-Host $entry.html_url
+                exit 0
+              }
+            } catch { Write-Host "Waiting for package metadata ($attempt)." }
+            Start-Sleep -Seconds 5
+          }
+          throw 'Could not confirm the published version and linked repository.'

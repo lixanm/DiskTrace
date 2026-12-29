@@ -1,10 +1,16 @@
-# <img src="artwork/DiskTrace.png" alt="" width="42" height="42"> 盘迹 DiskTrace
+# 盘迹 DiskTrace
 
 **v0.5.0 · Windows 11 x64 · WPF / .NET 10**
 
 盘迹用多层矩形图展示文件夹占用。再次扫描同一磁盘后，可以查看哪些文件变大、哪个目录腾出了空间，以及还有多少变化缺少证据。支持本机固定 NTFS 卷，扫描和历史记录均在本机完成。
 
-![模拟磁盘的空间分布和目录清单，深色模式](docs/images/overview-dark.png)
+## 下载与运行
+
+在 [GitHub Packages](https://github.com/lixanm/DiskTrace/packages) 选择 `DiskTrace` 的对应版本。下载 `.nupkg` 后，将文件扩展名改为 `.zip`，全部解压并打开 `tools` 文件夹。也可以用 NuGet 客户端从已认证的源 `https://nuget.pkg.github.com/lixanm/index.json` 下载。
+
+- **免安装版**　双击 `DiskTrace.exe`，无需另装 .NET。
+- **安装版**　运行 `DiskTrace-0.5.0-x64.msi`，安装到当前用户的开始菜单。
+- **校验**　在解压后的 `tools` 目录运行 `Get-FileHash .\DiskTrace.exe, .\*.msi`，将结果与 `SHA256.txt` 核对。当前构建未做代码签名。
 
 ## 开始使用
 
@@ -14,9 +20,7 @@
 4. 按 `F5` 再次扫描。在「空间变化」中核对增长和减少，点击「未解释差额」查看可单独核实的部分。在「扫描历史」里选择起点，逐份或连续播放。
 5. 在右上角齿轮的「外观」中切换浅色和深色，选择会保留到下次启动。窗口标题和设置页显示当前版本。
 
-[使用说明](packaging/使用说明.txt)　·　[浅色菜单示例](docs/images/explorer-light.png)　·　[历史回放界面](docs/images/history-dark.png)
-
-![设置中的外观选择和版本号](docs/images/appearance-dark.png)
+[查看完整使用说明](https://github.com/lixanm/DiskTrace/blob/main/packaging/使用说明.txt)
 
 ## 从源码构建
 
@@ -28,7 +32,7 @@ Set-Location DiskTrace
 pwsh -File .\build.ps1
 ```
 
-脚本会编译解决方案、运行回归测试，再生成 Windows x64 自包含程序、便携 ZIP 和当前用户安装包。运行 `release\DiskTrace-0.5.0-win-x64\DiskTrace.exe` 即可试用。发布产物不纳入 Git。当前构建未做代码签名。
+脚本会编译解决方案、运行回归测试，再生成 Windows x64 自包含程序、便携 ZIP 和当前用户安装包。运行 `release\DiskTrace-0.5.0-win-x64\DiskTrace.exe` 即可试用。发布产物不纳入 Git。
 
 | 命令 | 用途 |
 | --- | --- |
@@ -36,10 +40,17 @@ pwsh -File .\build.ps1
 | `pwsh -File .\build.ps1 -TestOnly -RunBenchmarks` | 加跑十万和百万条合成记录、真实临时文件的扫描基准 |
 | `pwsh -File .\build.ps1 -WithoutMsi` | 只制作自包含程序和便携 ZIP |
 | `pwsh -File .\packaging\Verify.ps1` | 核验版本、便携目录、ZIP 和 MSI 管理解包结果，不执行安装 |
+| `pwsh -File .\packaging\Pack.ps1` | 使用 .NET SDK 10 或更高版本将已构建的文件打成 NuGet 包，并核对清单和 SHA-256。此命令只在本地生成文件 |
 | `pwsh -File .\packaging\VerifyCapacity.ps1` | 将卷、分区与整盘字节数同 Windows 读数逐项核对 |
 | `python .\examples\check_cases.py` | 使用 Python 3 标准库复核 21 组对比样例 |
 
 硬链接或权限测试受限时，可加 `-SkipNtfs` 跳过核心测试中的原生文件系统部分。WPF 测试仍依赖本机 NTFS 卷。测试在 `work` 内生成样本和日志。自动化的资源管理器测试调用 Windows 解析真实临时文件的标识，在最终弹窗前核对参数。剪贴板测试使用独立接收器。
+
+## 发布到 GitHub Packages
+
+在 `main` 上更新版本、应用清单和使用说明后，可从 [Actions](https://github.com/lixanm/DiskTrace/actions/workflows/packages.yml) 手动运行发布。推送版本或打包配置变更时，只有以 `[publish] ` 开头的提交标题会触发自动发布。工作流在 Windows 上构建、测试并核对安装包，使用临时令牌上传 `DiskTrace`，再检查版本和仓库关联。同一版本不会被覆盖。
+
+仓库只跟踪源码、构建和验证所需文件。截图、原型、交接材料、扫描历史及本地构建结果保留在本机。首次构建前可用 `git ls-files -ci --exclude-standard` 检查是否存在已跟踪的排除项。
 
 ## 读数与隐私
 

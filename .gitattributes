@@ -6,6 +6,8 @@
 *.slnx text eol=lf
 *.manifest text eol=lf
 *.wxs text eol=lf
+*.nuspec text eol=lf
+*.yml text eol=lf
 *.ps1 text eol=lf
 *.md text eol=lf
 *.txt text eol=crlf

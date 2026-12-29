@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>DiskTrace</id>
+    <version>$version$</version>
+    <title>盘迹 DiskTrace · Windows x64</title>
+    <authors>lixanm</authors>
+    <description>查看磁盘占用，比较 NTFS 扫描历史并定位空间变化。解压后在 tools 目录运行 DiskTrace.exe，或使用 MSI 安装。适用于 Windows 11 x64。</description>
+    <projectUrl>https://github.com/lixanm/DiskTrace</projectUrl>
+    <repository type="git" url="https://github.com/lixanm/DiskTrace" commit="$commit$" />
+    <readme>README.md</readme>
+    <tags>Windows win-x64 NTFS disk-usage DiskTrace</tags>
+  </metadata>
+  <files>
+    <file src="../release/DiskTrace-$version$-win-x64/DiskTrace.exe" target="tools" />
+    <file src="../release/DiskTrace-$version$-win-x64/DiskTrace-$version$-x64.msi" target="tools" />
+    <file src="../release/DiskTrace-$version$-win-x64/SHA256.txt" target="tools" />
+    <file src="../release/DiskTrace-$version$-win-x64/NOTICE.txt" target="tools" />
+    <file src="../work/nuget/README.md" target="" />
+  </files>
+</package>

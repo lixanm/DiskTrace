@@ -1,10 +1,51 @@
-# Build outputs, isolated scans, local reports and distribution packages
+# Only source, build/test inputs and publishing configuration belong in Git.
+/*
+!/.gitattributes
+!/.gitignore
+!/Directory.Build.props
+!/DiskTrace.slnx
+!/README.md
+!/build.ps1
+!/.github/
+/.github/*
+!/.github/workflows/
+/.github/workflows/*
+!/.github/workflows/packages.yml
+!/artwork/
+/artwork/*
+!/artwork/DiskTrace.png
+!/examples/
+/examples/*
+!/examples/cases.json
+!/examples/check_cases.py
+!/packaging/
+/packaging/*
+!/packaging/DiskTrace.wxs
+!/packaging/DiskTrace.nuspec
+!/packaging/Pack.ps1
+!/packaging/Verify.ps1
+!/packaging/VerifyCapacity.ps1
+!/packaging/使用说明.txt
+!/src/
+!/tests/
+/src/**
+/tests/**
+!/src/**/
+!/tests/**/
+!/src/**/*.cs
+!/src/**/*.csproj
+!/src/**/*.xaml
+!/src/DiskTrace/app.manifest
+!/src/DiskTrace/DiskTrace.ico
+!/tests/**/*.cs
+!/tests/**/*.csproj
+
+# Never include generated files, private machine data or release artifacts.
 bin/
 obj/
-/work/
-/artifacts/
-/release/
 TestResults/
+*.nupkg
+*.snupkg
 *.msi
 *.wixpdb
 *.exe
@@ -32,11 +73,3 @@ __pycache__/
 *.pyc
 Thumbs.db
 .DS_Store
-
-# Keep original handoffs, prototype and machine-specific QA evidence local.
-/DiskTrace-工程师交接说明.md
-/prototype/
-/docs/0[1-9]-*.md
-/docs/验收证据/
-/docs/历史交接/
-/artwork/README.md
