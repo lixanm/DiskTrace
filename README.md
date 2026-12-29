@@ -6,11 +6,20 @@
 
 ## 下载与运行
 
-在 [GitHub Packages](https://github.com/users/lixanm/packages?repo_name=DiskTrace) 选择 `DiskTrace` 的对应版本。下载 `.nupkg` 后，将文件扩展名改为 `.zip`，全部解压并打开 `tools` 文件夹。也可以用 NuGet 客户端从已认证的源 `https://nuget.pkg.github.com/lixanm/index.json` 下载。
+[**DiskTrace 0.5.0 · GitHub Packages**](https://github.com/lixanm/DiskTrace/pkgs/nuget/DiskTrace)　·　[构建与校验记录](https://github.com/lixanm/DiskTrace/actions/runs/52421349796)
+
+包页面公开可见。下载需要先按 [GitHub 的 NuGet 认证说明](https://docs.github.com/zh/packages/working-with-a-github-packages-registry/working-with-the-nuget-registry) 配置包源 `https://nuget.pkg.github.com/lixanm/index.json`。只下载时使用具有 `read:packages` 权限的个人访问令牌（classic）。完成配置后，在 PowerShell 中使用 NuGet CLI 下载并解压。
+
+```powershell
+nuget.exe install DiskTrace -Version 0.5.0 -Source https://nuget.pkg.github.com/lixanm/index.json -OutputDirectory .
+Set-Location .\DiskTrace.0.5.0\tools
+```
+
+如果已取得 `.nupkg` 文件，也可以把它改名为 `.zip` 并解压，打开其中的 `tools` 文件夹。
 
 - **免安装版**　双击 `DiskTrace.exe`，无需另装 .NET。
 - **安装版**　运行 `DiskTrace-0.5.0-x64.msi`，安装到当前用户的开始菜单。
-- **校验**　在解压后的 `tools` 目录运行 `Get-FileHash .\DiskTrace.exe, .\*.msi`，将结果与 `SHA256.txt` 核对。当前构建未做代码签名。
+- **校验**　在 `tools` 目录运行 `Get-FileHash .\DiskTrace.exe, .\*.msi`，将结果与 `SHA256.txt` 和构建记录核对。当前构建未做代码签名。
 
 ## 开始使用
 
