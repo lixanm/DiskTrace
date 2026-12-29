@@ -6,7 +6,7 @@
 
 ## 下载与运行
 
-在 [GitHub Packages](https://github.com/lixanm/DiskTrace/packages) 选择 `DiskTrace` 的对应版本。下载 `.nupkg` 后，将文件扩展名改为 `.zip`，全部解压并打开 `tools` 文件夹。也可以用 NuGet 客户端从已认证的源 `https://nuget.pkg.github.com/lixanm/index.json` 下载。
+在 [GitHub Packages](https://github.com/users/lixanm/packages?repo_name=DiskTrace) 选择 `DiskTrace` 的对应版本。下载 `.nupkg` 后，将文件扩展名改为 `.zip`，全部解压并打开 `tools` 文件夹。也可以用 NuGet 客户端从已认证的源 `https://nuget.pkg.github.com/lixanm/index.json` 下载。
 
 - **免安装版**　双击 `DiskTrace.exe`，无需另装 .NET。
 - **安装版**　运行 `DiskTrace-0.5.0-x64.msi`，安装到当前用户的开始菜单。

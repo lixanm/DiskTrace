@@ -532,6 +532,11 @@ internal static partial class Program
         string root = Path.Combine(home, "isolated-scan");
         string group = Path.Combine(root, "磁盘测试");
         Directory.CreateDirectory(group);
+        // The runner's checkout can live on a different volume from Windows.
+        var fixtureVolume = Volumes.GetAll().Single(volume =>
+            string.Equals(volume.Root, Path.GetPathRoot(root), StringComparison.OrdinalIgnoreCase));
+        Expect(fixtureVolume.Supported, "isolated UI test directory must be on a supported NTFS volume");
+        store.Save(new() { SelectedVolume = fixtureVolume.Key });
         string sample = Path.Combine(group, "真实样本.dat");
         File.WriteAllBytes(sample, new byte[8192]);
         for (int i = 0; i < 31; i++) File.WriteAllBytes(Path.Combine(group, $"小样本-{i:D2}.bin"), new byte[4096]);
@@ -554,6 +559,7 @@ internal static partial class Program
         Expect(Text("已保存第一份记录") && Text("磁盘测试") && store.List().Records.Count == 1, "first capture");
         Shot("actual-first");
         var v = store.List().Records.Single().Info.Volume;
+        Expect(v.Key == fixtureVolume.Key, "saved scan belongs to the fixture volume");
         Expect(Text(Format.Bytes(v.Space.Used)) && Text(Format.Bytes(v.Space.Free))
             && Text(Format.Bytes(v.Space.Total)), "all volume byte values on usage page");
         if (v.Layout?.DiskBytes != null)
@@ -619,10 +625,18 @@ internal static partial class Program
         var prefs = Path.Combine(home, "preferences.json");
         File.WriteAllText(prefs, """{"Daily":null}""");
         await Open();
-        Expect(Text("已停用每日记录") && Text("已知 8.19 KB"), "invalid preferences do not mask healthy records");
+        Expect(Text("已停用每日记录"), "invalid preferences disable scheduled scans");
         Expect(File.ReadAllText(prefs) == """{"Daily":null}""", "no automatic overwrite after damaged preferences");
+        // Damaged preferences reset the selection to the system drive.
+        if (fixtureVolume.Root != Volumes.SystemRoot)
+        {
+            shell.Close();
+            store.Save(new() { SelectedVolume = fixtureVolume.Key });
+            await Open();
+        }
+        Expect(Text("已知 8.19 KB"), "invalid preferences do not mask healthy records");
         shell.Close();
-        store.Save(new());
+        store.Save(new() { SelectedVolume = fixtureVolume.Key });
         File.WriteAllText(Directory.EnumerateFiles(home, "*.known").Single(), "{");
         await Open();
         Expect(Text("已知标记无法读取") && Text("待调查 8.19 KB") && Text("主要变化"), "bad pair marks do not mask the report");
